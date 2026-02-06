@@ -1,73 +1,195 @@
-# Welcome to your Lovable project
+# AWS Insight Advisor
 
-## Project info
+An AI-powered AWS service recommendation platform that helps developers and students find the right AWS services for their projects.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## 🌟 Features
 
-## How can I edit this code?
+- **Intelligent Chatbot**: Conversational AI assistant powered by Ollama that understands your project requirements
+- **Intent-Based Dialog**: Natural conversation flow that adapts to user inputs without repetitive questions
+- **Rule-Based Recommendations**: Deterministic AWS service selection based on project type, budget, and scale
+- **Real-Time Analysis**: Instant recommendations with feasibility scores and cost estimates
+- **Free Tier Optimization**: Identifies AWS services available in free tier
+- **Project Maturity Assessment**: Evaluates and provides feedback on project ideas
 
-There are several ways of editing your application.
+## 🏗️ Architecture
 
-**Use Lovable**
+### Frontend
+- **Framework**: React + TypeScript + Vite
+- **UI Components**: shadcn/ui with Tailwind CSS
+- **State Management**: React hooks
+- **Routing**: React Router
+- **Error Handling**: React Error Boundaries
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+### Backend
+- **Language**: Python 3.x
+- **Intent Detection**: Pattern-based NLU
+- **Conversation Engine**: Stateful intent-based controller
+- **Rule Engine**: Deterministic service selection (1400+ lines)
+- **LLM Integration**: Ollama (llama3 model)
 
-Changes made via Lovable will be committed automatically to this repo.
+## 📋 Prerequisites
 
-**Use your preferred IDE**
+- Node.js 18+ or Bun
+- Python 3.8+
+- Ollama (for conversational AI)
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## 🚀 Quick Start
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+### 1. Clone the Repository
+```bash
+git clone https://github.com/syedkarim2004/aws-insight-advisor.git
+cd aws-insight-advisor
 ```
 
-**Edit a file directly in GitHub**
+### 2. Install Frontend Dependencies
+```bash
+npm install
+# or
+bun install
+```
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### 3. Install Ollama
+```bash
+# macOS
+brew install ollama
 
-**Use GitHub Codespaces**
+# Linux
+curl -fsSL https://ollama.com/install.sh | sh
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+# Pull the llama3 model
+ollama pull llama3
+```
 
-## What technologies are used for this project?
+### 4. Start Ollama Service
+```bash
+ollama serve
+```
 
-This project is built with:
+### 5. Start the Chatbot Backend
+```bash
+cd backend
+python3 chatbot_intent_based.py
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+The chatbot will run on **http://localhost:5001**
 
-## How can I deploy this project?
+### 6. Start the Frontend
+```bash
+npm run dev
+# or
+bun run dev
+```
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+The app will be available at **http://localhost:8080** (or next available port)
 
-## Can I connect a custom domain to my Lovable project?
+## 💬 Using the Chatbot
 
-Yes, you can!
+1. Navigate to `/chat` or click "Chat with Advisor" in the navigation
+2. Start with greetings like "hi" or "hello"
+3. Try different inputs:
+   - "suggest something" - Get project ideas
+   - "what" - Get clarification
+   - "I want to build a food delivery app for college" - Describe your project
+   - "my budget is free tier only" - Specify constraints
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+The chatbot will:
+- ✅ Understand your intent
+- ✅ Never repeat questions
+- ✅ Extract multiple pieces of information at once
+- ✅ Provide AWS recommendations with scores
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## 🛠️ Project Structure
+
+```
+aws-insight-advisor/
+├── src/
+│   ├── components/         # React components
+│   │   ├── Chatbot.tsx    # Main chat interface
+│   │   ├── ChatbotErrorBoundary.tsx
+│   │   ├── AnalyzerSection.tsx
+│   │   └── ui/            # shadcn/ui components
+│   ├── pages/             # Route pages
+│   ├── lib/               # Utilities and API services
+│   └── types/             # TypeScript types
+├── backend/
+│   ├── chatbot_intent_based.py  # Intent-based chatbot engine
+│   ├── deterministic_engine.py  # Rule-based AWS selector
+│   └── hybrid_engine.py         # Combined engine
+├── public/                # Static assets
+└── docs/                 # Documentation
+```
+
+## 🎯 Key Technologies
+
+- **Frontend**: React, TypeScript, Vite, TailwindCSS, shadcn/ui
+- **Backend**: Python, Ollama
+- **AI/ML**: Intent detection, NLU, LLM integration
+- **Cloud**: AWS service knowledge base
+
+## 🧪 Testing
+
+### Backend Testing
+```bash
+cd backend
+
+# Test chatbot directly
+curl -X POST http://localhost:5001/chat \
+  -H "Content-Type: application/json" \
+  -d '{"message": "hi"}'
+```
+
+### Frontend Testing
+```bash
+npm run test
+# or
+bun test
+```
+
+## 🐛 Troubleshooting
+
+### Chatbot Not Responding
+- Check if Ollama is running: `ollama list`
+- Verify chatbot backend is running on port 5001
+- Check logs in `/tmp/chatbot.log`
+
+### Port Conflicts
+- Frontend will automatically try ports 8080, 8081, 8082, etc.
+- Backend runs on port 5001 (can be changed in chatbot files)
+
+### Ollama Model Issues
+- Ensure llama3 is installed: `ollama pull llama3`
+- Model is configured in `chatbot_intent_based.py`
+
+## 🤝 Contributing
+
+Contributions are welcome! Please:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📝 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## 👨‍💻 Author
+
+**Syed Abdul Karim**
+- GitHub: [@syedkarim2004](https://github.com/syedkarim2004)
+
+## 🙏 Acknowledgments
+
+- AWS for comprehensive service documentation
+- Ollama for local LLM integration
+- shadcn/ui for beautiful UI components
+- The open-source community
+
+## 📧 Contact
+
+For questions or feedback, please open an issue on GitHub.
+
+---
+
+**Built with ❤️ for AWS enthusiasts and cloud learners**

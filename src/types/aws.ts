@@ -26,6 +26,16 @@ export interface AnalysisResult {
   maturityLevel: MaturityLevel;
   roadmap: RoadmapStep[];
   summary: string;
+  /** 
+   * Optional explanations from Ollama (or fallback).
+   * These are SUPPLEMENTARY - the actual decisions come from the rule engine.
+   */
+  _explanations?: {
+    main: string;
+    cost: string;
+    scalability: string;
+    ollamaAvailable: boolean;
+  };
 }
 
 export interface RoadmapStep {

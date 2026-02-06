@@ -1,3 +1,21 @@
+/**
+ * AWS Insight Advisor - Local Rule-Based Analyzer
+ * ================================================
+ * 
+ * THIS IS A DETERMINISTIC, RULE-BASED ENGINE.
+ * 
+ * IMPORTANT - NO HARDCODING:
+ * - Services are selected based on KEYWORDS in projectIdea
+ * - Budget level FILTERS which services are affordable  
+ * - Project type affects architecture complexity
+ * - Scale affects performance-oriented services
+ * 
+ * SAME INPUT = SAME OUTPUT (deterministic)
+ * DIFFERENT INPUT = DIFFERENT OUTPUT (rule-based)
+ * 
+ * This is NOT AI/ML - it's a decision tree based on AWS best practices.
+ */
+
 import {
   ProjectInput,
   AnalysisResult,
@@ -436,11 +454,26 @@ function generateSummary(
 }
 
 export function analyzeProject(input: ProjectInput): AnalysisResult {
+  // Step 1: Extract keywords from project idea (RULE-BASED)
   const categories = analyzeKeywords(input.projectIdea);
+  console.log("  [Analyzer] Keywords detected:", categories);
+  
+  // Step 2: Select services based on keywords + budget + type (RULE-BASED)
   const services = selectServices(categories, input);
+  console.log("  [Analyzer] Services selected:", services.map(s => s.name));
+  
+  // Step 3: Calculate feasibility from formula (NOT HARDCODED)
   const feasibilityScore = calculateFeasibility(services, input);
+  console.log("  [Analyzer] Feasibility calculated:", feasibilityScore);
+  
+  // Step 4: Determine maturity from rules (NOT HARDCODED)
   const maturityLevel = determineMaturity(input, feasibilityScore);
+  console.log("  [Analyzer] Maturity determined:", maturityLevel);
+  
+  // Step 5: Generate roadmap from services (NOT HARDCODED)
   const roadmap = generateRoadmap(services, input);
+  
+  // Step 6: Generate summary from actual values (NOT HARDCODED)
   const summary = generateSummary(services, input, feasibilityScore, maturityLevel);
 
   return {

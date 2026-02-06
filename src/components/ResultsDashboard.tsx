@@ -1,6 +1,6 @@
 import { AnalysisResult, MaturityLevel } from "@/types/aws";
 import ServiceCard from "./ServiceCard";
-import { CheckCircle2, TrendingUp, Target, ArrowRight } from "lucide-react";
+import { CheckCircle2, TrendingUp, Target, ArrowRight, Coins } from "lucide-react";
 
 const maturityConfig: Record<MaturityLevel, { label: string; color: string; bg: string }> = {
   beginner: { label: "Beginner", color: "text-info", bg: "bg-info/10" },
@@ -14,6 +14,10 @@ interface ResultsDashboardProps {
 
 const ResultsDashboard = ({ result }: ResultsDashboardProps) => {
   const maturityInfo = maturityConfig[result.maturityLevel];
+  
+  // CALCULATED from actual data - not hardcoded!
+  const freeTierCount = result.services.filter(s => s.freeTierEligible).length;
+  const freeTierPercent = Math.round((freeTierCount / result.services.length) * 100);
 
   return (
     <div className="space-y-8 animate-fade-in">
@@ -22,8 +26,8 @@ const ResultsDashboard = ({ result }: ResultsDashboardProps) => {
         <p className="text-lg">{result.summary}</p>
       </div>
 
-      {/* Stats Grid */}
-      <div className="grid gap-4 sm:grid-cols-3">
+      {/* Stats Grid - Now 4 columns */}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {/* Feasibility Score */}
         <div className="rounded-2xl border border-border/50 bg-card/50 p-6 text-center backdrop-blur-sm">
           <div className="mb-2 flex justify-center">
@@ -49,6 +53,15 @@ const ResultsDashboard = ({ result }: ResultsDashboardProps) => {
           </div>
           <div className="mb-1 text-4xl font-bold text-success">{result.services.length}</div>
           <p className="text-sm text-muted-foreground">Recommended Services</p>
+        </div>
+
+        {/* Free Tier Count - DERIVED from services data */}
+        <div className="rounded-2xl border border-border/50 bg-card/50 p-6 text-center backdrop-blur-sm">
+          <div className="mb-2 flex justify-center">
+            <Coins className="h-8 w-8 text-warning" />
+          </div>
+          <div className="mb-1 text-4xl font-bold text-warning">{freeTierCount}</div>
+          <p className="text-sm text-muted-foreground">Free Tier ({freeTierPercent}%)</p>
         </div>
       </div>
 
