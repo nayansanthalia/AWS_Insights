@@ -640,6 +640,195 @@ SERVICE_CATALOG: Dict[str, ServiceDefinition] = {
         description="Real-time data streaming",
         why_recommend="High-throughput real-time data ingestion"
     ),
+
+    "Amazon Redshift": ServiceDefinition(
+        name="Amazon Redshift",
+        category="Analytics",
+        cost_level=CostLevel.HIGH,
+        free_tier=True,
+        free_tier_details="2-month free trial of DC2.large node",
+        min_scale=ScaleLevel.LARGE,
+        min_maturity=ProjectMaturity.ENTERPRISE,
+        keywords={"warehouse", "analytics", "bi", "data warehouse", "sql"},
+        description="Fast, simple, cost-effective data warehousing",
+        why_recommend="Petabyte-scale data warehousing"
+    ),
+
+    "AWS Glue": ServiceDefinition(
+        name="AWS Glue",
+        category="Analytics",
+        cost_level=CostLevel.MEDIUM,
+        free_tier=True,
+        free_tier_details="1M objects stored in Glue Data Catalog free",
+        min_scale=ScaleLevel.MEDIUM,
+        min_maturity=ProjectMaturity.STARTUP,
+        keywords={"etl", "data preparation", "catalog", "schema", "spark"},
+        description="Serverless data integration service",
+        why_recommend="Serverless ETL and data cataloging"
+    ),
+
+    "Amazon OpenSearch Service": ServiceDefinition(
+        name="Amazon OpenSearch Service",
+        category="Analytics",
+        cost_level=CostLevel.MEDIUM,
+        free_tier=True,
+        free_tier_details="750 hours t2.small.search/month for 12 months",
+        min_scale=ScaleLevel.MEDIUM,
+        min_maturity=ProjectMaturity.STARTUP,
+        keywords={"search", "elasticsearch", "log analytics", "kibana", "visualization"},
+        description="Search and analytics engine",
+        why_recommend="Full-text search and log analytics"
+    ),
+
+    # =========================================================================
+    # MANAGEMENT & GOVERNANCE
+    # =========================================================================
+
+    "AWS CloudTrail": ServiceDefinition(
+        name="AWS CloudTrail",
+        category="Management",
+        cost_level=CostLevel.FREE,
+        free_tier=True,
+        free_tier_details="First copy of management events is free",
+        min_scale=ScaleLevel.MEDIUM,
+        min_maturity=ProjectMaturity.STARTUP,
+        keywords={"audit", "governance", "compliance", "history", "tracking"},
+        description="Track user activity and API usage",
+        why_recommend="Governance, compliance, and operational auditing"
+    ),
+
+    "AWS Config": ServiceDefinition(
+        name="AWS Config",
+        category="Management",
+        cost_level=CostLevel.LOW,
+        free_tier=False,
+        free_tier_details="No free tier (pay per recorded item)",
+        min_scale=ScaleLevel.MEDIUM,
+        min_maturity=ProjectMaturity.ENTERPRISE,
+        keywords={"compliance", "configuration", "audit", "policy", "rules"},
+        description="Record and evaluate resource configurations",
+        why_recommend="Assess, audit, and evaluate configurations"
+    ),
+
+    # =========================================================================
+    # ADDITIONAL COMPUTE
+    # =========================================================================
+
+    "Amazon Lightsail": ServiceDefinition(
+        name="Amazon Lightsail",
+        category="Compute",
+        cost_level=CostLevel.LOW,
+        free_tier=True,
+        free_tier_details="3 months free on specific bundles",
+        min_scale=ScaleLevel.SMALL,
+        min_maturity=ProjectMaturity.STUDENT,
+        keywords={"vps", "simple", "wordpress", "lamp", "hosting"},
+        description="Easy-to-use virtual private server (VPS)",
+        why_recommend="Simplest path to cloud for simple apps and websites"
+    ),
+
+    "AWS Elastic Beanstalk": ServiceDefinition(
+        name="AWS Elastic Beanstalk",
+        category="Compute",
+        cost_level=CostLevel.FREE,
+        free_tier=True,
+        free_tier_details="No additional charge (pay for underlying resources)",
+        min_scale=ScaleLevel.SMALL,
+        min_maturity=ProjectMaturity.STARTUP,
+        keywords={"web app", "deployment", "platform", "java", "php", "python", "docker"},
+        description="Deploy and scale web applications",
+        why_recommend="Easy deployment and management of web apps"
+    ),
+
+    "Amazon EKS": ServiceDefinition(
+        name="Amazon EKS",
+        category="Compute",
+        cost_level=CostLevel.HIGH,
+        free_tier=False,
+        free_tier_details="No free tier ($0.10/hour/cluster)",
+        min_scale=ScaleLevel.LARGE,
+        min_maturity=ProjectMaturity.ENTERPRISE,
+        keywords={"kubernetes", "k8s", "container orchestration", "microservices"},
+        description="Managed Kubernetes service",
+        why_recommend="Run Kubernetes without installing your own control plane"
+    ),
+
+    "AWS Batch": ServiceDefinition(
+        name="AWS Batch",
+        category="Compute",
+        cost_level=CostLevel.FREE,
+        free_tier=True,
+        free_tier_details="No additional charge (pay for underlying resources)",
+        min_scale=ScaleLevel.MEDIUM,
+        min_maturity=ProjectMaturity.STARTUP,
+        keywords={"batch", "processing", "jobs", "compute", "scheduling"},
+        description="Fully managed batch processing",
+        why_recommend="Run batch computing workloads at any scale"
+    ),
+
+    # =========================================================================
+    # ADDITIONAL STORAGE
+    # =========================================================================
+
+    "Amazon S3 Glacier": ServiceDefinition(
+        name="Amazon S3 Glacier",
+        category="Storage",
+        cost_level=CostLevel.LOW,
+        free_tier=True,
+        free_tier_details="10GB retrievals/month free",
+        min_scale=ScaleLevel.MEDIUM,
+        min_maturity=ProjectMaturity.STARTUP,
+        keywords={"archive", "backup", "long-term", "cold storage"},
+        description="Low-cost archive storage",
+        why_recommend="Long-term data archiving and backup"
+    ),
+
+    # =========================================================================
+    # ADDITIONAL SECURITY
+    # =========================================================================
+
+    "AWS KMS": ServiceDefinition(
+        name="AWS KMS",
+        category="Security",
+        cost_level=CostLevel.LOW,
+        free_tier=True,
+        free_tier_details="20,000 requests/month free",
+        min_scale=ScaleLevel.MEDIUM,
+        min_maturity=ProjectMaturity.STARTUP,
+        keywords={"encryption", "keys", "crypto", "security"},
+        description="Managed key management service",
+        why_recommend="Create and control keys used to encrypt/decrypt data"
+    ),
+
+    "AWS Shield": ServiceDefinition(
+        name="AWS Shield",
+        category="Security",
+        cost_level=CostLevel.HIGH,
+        free_tier=True,
+        free_tier_details="Standard protection is always free",
+        min_scale=ScaleLevel.LARGE,
+        min_maturity=ProjectMaturity.ENTERPRISE,
+        keywords={"ddos", "protection", "attack", "security"},
+        description="DDoS protection service",
+        why_recommend="Protection against Distributed Denial of Service attacks"
+    ),
+
+    # =========================================================================
+    # APPLICATION INTEGRATION (More)
+    # =========================================================================
+
+    "AWS AppSync": ServiceDefinition(
+        name="AWS AppSync",
+        category="Integration",
+        cost_level=CostLevel.LOW,
+        free_tier=True,
+        free_tier_details="250,000 query operations/month for 12 months",
+        min_scale=ScaleLevel.MEDIUM,
+        min_maturity=ProjectMaturity.STARTUP,
+        keywords={"graphql", "api", "real-time", "offline", "sync"},
+        description="Serverless GraphQL and Pub/Sub API",
+        why_recommend="Build GraphQL APIs with ease"
+    ),
 }
 
 

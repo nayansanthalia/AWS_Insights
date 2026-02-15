@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pydantic
+boto3
+python-dotenv
+langchain-community
+langchain-ollama
+faiss-cpu
+pypdf
+python-multipart
